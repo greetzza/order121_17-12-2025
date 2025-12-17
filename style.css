@@ -415,7 +415,7 @@
                 margin-bottom: 20px;
             }
             .masonry-gallery {
-                column-count: 2; /* Diubah jadi 2 kolom */
+                column-count: 1; /* Diubah jadi 2 kolom */
                 column-gap: 10px;
             }
             .masonry-item {
