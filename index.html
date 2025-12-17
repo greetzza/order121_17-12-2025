@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="icon" href="gambar/logo.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="gambar/logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Gold with picture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Front of the Card -->
+    <div class="card-container" id="cardFront">
+        <div class="card-front">
+            <div class="gold-border"></div>
+            <div class="gold-flakes" id="goldFlakes"></div>
+            <h1 class="title">Special Greetings</h1>
+            <p class="subtitle">For</p>
+            <p class="subtitle"> Ghania Afifa Nabil Hadi</p> 
+            <button class="open-btn" id="openBtn">OPEN CARD</button>
+        </div>
+    </div>
+
+    <!-- Inside of the Card -->
+    <div class="card-inside" id="cardInside">
+        <button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+        <div class="message-container">
+               
+            <h2 class="message-title">Dear, Ghania Afifa Nabil Hadi</h2>
+            <p class="message" style="animation-delay: 0.2s">i just wanna say, semangat yaa ujiannya and i really appreciate for what you have done for yourself,</p>
+            <p class="message" style="animation-delay: 0.4s">terimakasih udah mau usaha keras buat diri kamu sendiri dan kamu harus tau bahwa kamu adalah orang yang selalu hebat,</p>
+            <p class="message" style="animation-delay: 0.6s">terimakasih banyak kamu udah mau peduli sama diri kamu sendiri.</p>
+            <p class="message" style="animation-delay: 0.8s">aku sangat menghargai itu, aku yakin kamu bisa selesain ujian kamu dengan hebat, dan aku selalu tau kamu salah satu orang terhebat yang aku kenal,</p>
+            <p class="signature">have a lovely day bub <3<br>Reno</p>
+            <div class="gallery-container"> 
+                <div class="masonry-gallery">
+                    <div class="masonry-item">
+                        <img src="reno(1).jpeg" alt="Art 1">
+                    </div>
+                    <div class="masonry-item">
+                        <img src="reno(2).jpeg" alt="Art 2">
+                    </div>
+                    <div class="masonry-item">
+                        <img src="reno(3).jpeg" alt="Art 3">
+                    </div>
+                    <div class="masonry-item">
+                        <img src="reno(4).jpeg" alt="Art 4">
+                    </div>
+                    <div class="masonry-item">
+                        <img src="reno(5).jpeg" alt="Art 5">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="honey.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const cardFront = document.getElementById('cardFront');
+            const cardInside = document.getElementById('cardInside');
+            const openBtn = document.getElementById('openBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const musicControl = document.getElementById('musicControl');
+            const bgMusic = document.getElementById('bgMusic');
+            const goldFlakes = document.getElementById('goldFlakes');
+            
+            // Create gold flakes
+            function createFlakes() {
+                const flakeCount = 30;
+                for (let i = 0; i < flakeCount; i++) {
+                    const flake = document.createElement('div');
+                    flake.classList.add('flake');
+                    
+                    // Random properties
+                    const size = Math.random() * 5 + 2;
+                    const posX = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 10 + 10;
+                    
+                    flake.style.width = `${size}px`;
+                    flake.style.height = `${size}px`;
+                    flake.style.left = `${posX}%`;
+                    flake.style.animationDelay = `${delay}s`;
+                    flake.style.animationDuration = `${duration}s`;
+                    
+                    goldFlakes.appendChild(flake);
+                }
+            }
+            
+            // Open card
+            openBtn.addEventListener('click', function() {
+                cardFront.style.opacity = '0';
+                cardFront.style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    cardInside.style.display = 'flex';
+                    setTimeout(() => {
+                        cardInside.style.opacity = '1';
+                    }, 10);
+                }, 500);
+                
+                // Play music
+                bgMusic.volume = 0.3;
+                bgMusic.play();
+            });
+            
+            // Close card
+            closeBtn.addEventListener('click', function() {
+                cardInside.style.opacity = '0';
+                
+                setTimeout(() => {
+                    cardInside.style.display = 'none';
+                    cardFront.style.opacity = '1';
+                    cardFront.style.pointerEvents = 'auto';
+                }, 500);
+            });
+            
+            // Music control
+            let isMusicPlaying = false;
+            musicControl.addEventListener('click', function() {
+                if (isMusicPlaying) {
+                    bgMusic.pause();
+                    musicControl.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    bgMusic.play();
+                    musicControl.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isMusicPlaying = !isMusicPlaying;
+            });
+            
+            // Initialize
+            createFlakes();
+        });
+    </script>
+</body>
+</html>
